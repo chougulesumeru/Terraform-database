@@ -1,7 +1,7 @@
 #simply dynamodb table (PAY_PER_REQUEST)
 
 resource "aws_dynamodb_table" "user_on_demand" {
-  name         = "dynamodb-demo-table"
+  name         = "${var.project_name}-dynamodb-table"
   billing_mode = "PAY_PER_REQUEST"
   hash_key     = "userID"
 
@@ -11,7 +11,7 @@ resource "aws_dynamodb_table" "user_on_demand" {
   }
 
   tags = {
-    name        = "dynamodb-demo-table"
+    name        = "${var.project_name}-dynamodb-demo-table"
     environment = terraform.workspace
     managedBy   = "Terraform"
   }
@@ -30,7 +30,7 @@ resource "aws_dynamodb_table" "orders_provisioned" {
   }
 
   tags = {
-    name        = "orderID"
+    name        = "dynamodb-demo-table"
     environment = terraform.workspace
     managedBy   = "Terraform"
   }
