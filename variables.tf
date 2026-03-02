@@ -10,3 +10,4 @@ variable "project_name" {
   default     = "myapp"
   type        = string
 }
+
